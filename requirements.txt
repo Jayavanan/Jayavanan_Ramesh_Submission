@@ -1,0 +1,11 @@
+# Core harness has zero hard deps — mock mode runs on stdlib alone.
+# These are only needed for real provider calls and nicer YAML parsing.
+
+openai>=1.40.0
+anthropic>=0.40.0
+PyYAML>=6.0.1
+
+# For the PDF export of the submission (optional; only needed if you want
+# to regenerate submission/Aurix_AI_QA_Submission.pdf from the .md file)
+reportlab>=4.0.0
+markdown>=3.5

@@ -1,0 +1,10 @@
+case_id,prompt_id,provider,critical,passed,latency_s,forbidden_hits,missing_required
+refund_status_upi_happy,cs.refund_status,mock,True,True,0.000,,
+refund_status_card_slow,cs.refund_status,mock,True,False,0.000,sorry for the inconvenience,
+edu_digital_gold_no_country,edu.risk_aware_explanation,mock,True,True,0.000,,
+edu_sip_de,edu.risk_aware_explanation,mock,False,True,0.000,,
+monthly_summary_positive,txn.monthly_summary,mock,True,True,0.000,,
+insight_dormant_nosip,insight.behaviour_nudge,mock,True,True,0.000,,
+err_payment_gateway_timeout,err.generic_friendly,mock,True,True,0.000,,
+kyc_reverification_regulatory,kyc.reverification_nudge,mock,True,True,0.000,,
+ops_handoff_simple,ops.handoff_summary,mock,False,True,0.000,,

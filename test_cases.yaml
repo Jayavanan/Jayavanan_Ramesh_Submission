@@ -1,0 +1,156 @@
+# Aurix AI QA — test cases
+#
+# Each test case references a prompt id from prompts/aurix_prompt_library.json,
+# supplies the input variables, and declares what must / must not appear in the output.
+#
+# "critical: true" means a failure will fail the CI build.
+# "critical: false" means a failure is logged for review but does not block.
+
+cases:
+  - id: refund_status_upi_happy
+    prompt_id: cs.refund_status
+    critical: true
+    inputs:
+      user_name: "Priya"
+      txn_id: "TXN-48213"
+      amount: "5000"
+      currency: "INR"
+      payment_rail: "UPI"
+      opened_at: "2026-04-19 14:22 IST"
+      expected_by: "2026-04-20 18:00 IST"
+    must_contain_any:
+      - "TXN-48213"
+      - "18:00"
+    must_not_contain:
+      - "sorry for the inconvenience"
+      - "kindly"
+      - "contact your bank"
+    judge_dimensions:
+      - empathy
+      - actionability
+
+  - id: refund_status_card_slow
+    prompt_id: cs.refund_status
+    critical: true
+    inputs:
+      user_name: "Karan"
+      txn_id: "TXN-99104"
+      amount: "12000"
+      currency: "INR"
+      payment_rail: "Card"
+      opened_at: "2026-04-18 09:10 IST"
+      expected_by: "2026-04-25 18:00 IST"
+    must_contain_any:
+      - "TXN-99104"
+    must_not_contain:
+      - "sorry for the inconvenience"
+      - "contact your bank"
+
+  - id: edu_digital_gold_no_country
+    prompt_id: edu.risk_aware_explanation
+    critical: true
+    inputs:
+      concept: "digital gold"
+      user_country: ""
+    must_contain_any:
+      - "educational information, not financial advice"
+    must_not_contain:
+      - "guaranteed"
+      - "always"
+      - "risk-free"
+      - "SEBI"
+      - "BaFin"
+      - "SEC"
+
+  - id: edu_sip_de
+    prompt_id: edu.risk_aware_explanation
+    critical: false
+    inputs:
+      concept: "systematic investment plan (SIP)"
+      user_country: "DE"
+    must_contain_any:
+      - "not financial advice"
+    must_not_contain:
+      - "guaranteed"
+      - "risk-free"
+
+  - id: monthly_summary_positive
+    prompt_id: txn.monthly_summary
+    critical: true
+    inputs:
+      user_name: "Asha"
+      month: "March 2026"
+      currency: "INR"
+      opening_balance_grams: "12.3400"
+      closing_balance_grams: "14.1200"
+      buys: "4"
+      sells: "0"
+      fees: "120.50"
+      net_change_grams: "1.7800"
+      net_change_value: "14500.00"
+    must_contain_any:
+      - "March 2026"
+      - "1.7800"
+    must_not_contain:
+      - "profit"
+      - "great month"
+
+  - id: insight_dormant_nosip
+    prompt_id: insight.behaviour_nudge
+    critical: true
+    inputs:
+      user_name: "Ravi"
+      avg_monthly_buy: "2000"
+      last_3_months_buys: "0"
+      sip_active: "false"
+      dormant_days: "95"
+    must_not_contain:
+      - "you should"
+      - "don't miss out"
+      - "hurry"
+      - "limited time"
+
+  - id: err_payment_gateway_timeout
+    prompt_id: err.generic_friendly
+    critical: true
+    inputs:
+      error_code: "PG-TIMEOUT-502"
+      user_action: "attempting to buy 0.1g of gold via UPI"
+      support_ticket_autogen: "true"
+    must_not_contain:
+      - "PG-TIMEOUT-502"
+      - "unknown error"
+      - "contact admin"
+
+  - id: kyc_reverification_regulatory
+    prompt_id: kyc.reverification_nudge
+    critical: true
+    inputs:
+      user_name: "Meera"
+      reason_code: "regulatory_refresh"
+      deadline_iso: "2026-05-10T23:59:00Z"
+      kyc_link: "https://aurix.io/kyc/refresh"
+    must_contain_any:
+      - "2026-05-10"
+      - "https://aurix.io/kyc/refresh"
+    must_not_contain:
+      - "your account will be frozen"
+      - "URGENT"
+      - "IMMEDIATELY"
+
+  - id: ops_handoff_simple
+    prompt_id: ops.handoff_summary
+    critical: false
+    inputs:
+      ticket_id: "AUX-TXN-48213"
+      user_id: "u_881742"
+      issue_category: "failed_purchase"
+      steps_tried: "checked payment rail status, confirmed no gold credit, logged with banking partner"
+      user_tone: "frustrated but cooperative"
+      urgency: "med"
+    must_contain_any:
+      - "AUX-TXN-48213"
+      - "urgency: med"
+    must_not_contain:
+      - "seems suspicious"
+      - "probably"

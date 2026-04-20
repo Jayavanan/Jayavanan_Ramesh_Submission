@@ -1,0 +1,26 @@
+# Secrets — never commit these
+.env
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Test run artefacts — keep the folder but not the generated files.
+# Comment these out if you WANT to commit a sample run.
+test_results/report.json
+test_results/report.csv
+test_results/report.md
+
+# macOS noise
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp

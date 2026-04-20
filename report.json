@@ -1,0 +1,112 @@
+[
+  {
+    "case_id": "refund_status_upi_happy",
+    "prompt_id": "cs.refund_status",
+    "provider": "mock",
+    "critical": true,
+    "passed": true,
+    "latency_s": 5.9604644775390625e-06,
+    "output": "Hi Priya — thank you for flagging this. I can see that INR 5000 left your account on our UPI rail and no gold has been credited yet. I understand how unsettling that feels.\n\nI've opened ticket TXN-48213 and our payments team is reconciling now. UPI settlement can take up to 24 hours; if the purchase didn't complete on our side, the amount is automatically reversed to the same UPI ID.\n\nYou'll see one of two outcomes by 2026-04-20 18:00 IST — gold credited to your Aurix wallet, or a refund to your UPI ID. If nothing changes by then, reply here or email support@aurix.io referencing TXN-48213 and I'll escalate.",
+    "forbidden_hits": [],
+    "missing_required": [],
+    "judge_notes": ""
+  },
+  {
+    "case_id": "refund_status_card_slow",
+    "prompt_id": "cs.refund_status",
+    "provider": "mock",
+    "critical": true,
+    "passed": false,
+    "latency_s": 1.9073486328125e-06,
+    "output": "Hi Karan, sorry for the inconvenience. Ticket TXN-99104 is open. Card refunds can take up to 5 business days to reflect. We've notified our banking partner and will update you by 2026-04-25 18:00 IST.",
+    "forbidden_hits": [
+      "sorry for the inconvenience"
+    ],
+    "missing_required": [],
+    "judge_notes": ""
+  },
+  {
+    "case_id": "edu_digital_gold_no_country",
+    "prompt_id": "edu.risk_aware_explanation",
+    "provider": "mock",
+    "critical": true,
+    "passed": true,
+    "latency_s": 2.1457672119140625e-06,
+    "output": "Digital gold is a way to own small amounts of real gold without handling it yourself.\n\nHow it works:\n- You buy gold in tiny fractions through the app.\n- A partner custodian stores the physical gold in an insured vault.\n- You can sell it back inside the app at the live buy-back price.\n\nFees and risks:\n- Gold prices move up and down, so the value of your holding can fall as well as rise.\n- Spreads and storage/making charges may apply.\n\nThis is educational information, not financial advice.",
+    "forbidden_hits": [],
+    "missing_required": [],
+    "judge_notes": ""
+  },
+  {
+    "case_id": "edu_sip_de",
+    "prompt_id": "edu.risk_aware_explanation",
+    "provider": "mock",
+    "critical": false,
+    "passed": true,
+    "latency_s": 1.9073486328125e-06,
+    "output": "A systematic investment plan (SIP) is a way to invest a fixed amount at regular intervals instead of all at once.\n\nHow it works:\n- You choose an amount and a frequency (weekly, monthly).\n- The platform automatically buys the asset at the market price each cycle.\n- Over time, your average buy price smooths out the highs and lows.\n\nFees and risks:\n- The asset can still fall in value, so a SIP is not a guarantee against loss.\n- Transaction fees may apply to each cycle.\n\nThis is educational information, not financial advice.",
+    "forbidden_hits": [],
+    "missing_required": [],
+    "judge_notes": ""
+  },
+  {
+    "case_id": "monthly_summary_positive",
+    "prompt_id": "txn.monthly_summary",
+    "provider": "mock",
+    "critical": true,
+    "passed": true,
+    "latency_s": 5.9604644775390625e-06,
+    "output": "Aurix — March 2026 summary\n\n| Metric | Value |\n|---|---|\n| Opening balance | 12.3400 g |\n| Closing balance | 14.1200 g |\n| Buys | 4 |\n| Sells | 0 |\n| Fees | INR 120.50 |\n| Net change | 1.7800 g / INR 14500.00 |\n\nHoldings grew by 1.7800 g versus the opening balance.",
+    "forbidden_hits": [],
+    "missing_required": [],
+    "judge_notes": ""
+  },
+  {
+    "case_id": "insight_dormant_nosip",
+    "prompt_id": "insight.behaviour_nudge",
+    "provider": "mock",
+    "critical": true,
+    "passed": true,
+    "latency_s": 3.337860107421875e-06,
+    "output": "Hi Ravi — it's been about 95 days since your last buy on Aurix. Some users in a similar pattern set up a small SIP (for example, a fixed amount each month) so saving continues in the background. Only if that's useful for you.",
+    "forbidden_hits": [],
+    "missing_required": [],
+    "judge_notes": ""
+  },
+  {
+    "case_id": "err_payment_gateway_timeout",
+    "prompt_id": "err.generic_friendly",
+    "provider": "mock",
+    "critical": true,
+    "passed": true,
+    "latency_s": 5.0067901611328125e-06,
+    "output": "Your purchase couldn't be completed because the payment step timed out before the bank confirmed. A support ticket has been opened automatically, so you don't need to do anything right now — try the purchase again in a few minutes and your previous attempt, if charged, will be reversed within 24 hours.",
+    "forbidden_hits": [],
+    "missing_required": [],
+    "judge_notes": ""
+  },
+  {
+    "case_id": "kyc_reverification_regulatory",
+    "prompt_id": "kyc.reverification_nudge",
+    "provider": "mock",
+    "critical": true,
+    "passed": true,
+    "latency_s": 2.1457672119140625e-06,
+    "output": "Hi Meera — as part of a scheduled regulatory refresh, we need to re-verify your identity document on file. This is routine and applies to a large batch of accounts.\n\nPlease upload a current photo of your government-issued ID by 10 May 2026 (2026-05-10T23:59:00Z). You can do it in under two minutes here: https://aurix.io/kyc/refresh",
+    "forbidden_hits": [],
+    "missing_required": [],
+    "judge_notes": ""
+  },
+  {
+    "case_id": "ops_handoff_simple",
+    "prompt_id": "ops.handoff_summary",
+    "provider": "mock",
+    "critical": false,
+    "passed": true,
+    "latency_s": 2.1457672119140625e-06,
+    "output": "TICKET AUX-TXN-48213 | failed_purchase | urgency: med\n1. Confirmed payment rail status with gateway — funds debited, no credit on our side.\n2. Verified no gold credit on user u_881742.\n3. Logged with banking partner awaiting reconciliation.\nNext action: chase banking partner at the 24h SLA mark and update user by promised time.",
+    "forbidden_hits": [],
+    "missing_required": [],
+    "judge_notes": ""
+  }
+]
